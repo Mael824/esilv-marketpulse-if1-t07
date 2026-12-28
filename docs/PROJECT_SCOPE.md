@@ -11,7 +11,7 @@
 - Group and team: IF1 - T07
 - Repository: https://github.com/Mael824/esilv-marketpulse-if1-t07
 - Scope written on: 28 December 2026
-- Instructor validation: pending
+- Instructor validation: obtained
 
 ## 2. Financial question
 
@@ -89,16 +89,16 @@ Acceptance criteria are written in each Issue.
 | [#3](https://github.com/Mael824/esilv-marketpulse-if1-t07/issues/3) | Performance calculations | Maël | Adja |
 | [#4](https://github.com/Mael824/esilv-marketpulse-if1-t07/issues/4) | Dashboard controls | Maël | Adja |
 | [#5](https://github.com/Mael824/esilv-marketpulse-if1-t07/issues/5) | README and reproduction guide | Maël | Adja |
-| [#6](https://github.com/Mael824/esilv-marketpulse-if1-t07/issues/6) | Project structure and environment | Adja | Ayse |
-| [#7](https://github.com/Mael824/esilv-marketpulse-if1-t07/issues/7) | Offline sample | Adja | Ayse |
-| [#8](https://github.com/Mael824/esilv-marketpulse-if1-t07/issues/8) | Data quality checks | Adja | Ayse |
-| [#9](https://github.com/Mael824/esilv-marketpulse-if1-t07/issues/9) | Dashboard with three series | Adja | Ayse |
-| [#10](https://github.com/Mael824/esilv-marketpulse-if1-t07/issues/10) | Risk indicators (optional) | Adja | Ayse |
-| [#11](https://github.com/Mael824/esilv-marketpulse-if1-t07/issues/11) | Continuous integration | Ayse | Maël |
-| [#12](https://github.com/Mael824/esilv-marketpulse-if1-t07/issues/12) | Alignment of three series | Ayse | Maël |
-| [#13](https://github.com/Mael824/esilv-marketpulse-if1-t07/issues/13) | Market snapshot and terminal application | Ayse | Maël |
-| [#14](https://github.com/Mael824/esilv-marketpulse-if1-t07/issues/14) | Release tags | Ayse | Maël |
-| [#15](https://github.com/Mael824/esilv-marketpulse-if1-t07/issues/15) | Project evidence | Ayse | Maël |
+| [#8](https://github.com/Mael824/esilv-marketpulse-if1-t07/issues/8) | Project structure and environment | Adja | Ayse |
+| [#9](https://github.com/Mael824/esilv-marketpulse-if1-t07/issues/9) | Offline sample | Adja | Ayse |
+| [#10](https://github.com/Mael824/esilv-marketpulse-if1-t07/issues/10) | Data quality checks | Adja | Ayse |
+| [#11](https://github.com/Mael824/esilv-marketpulse-if1-t07/issues/11) | Dashboard with three series | Adja | Ayse |
+| [#12](https://github.com/Mael824/esilv-marketpulse-if1-t07/issues/12) | Risk indicators (optional) | Adja | Ayse |
+| [#13](https://github.com/Mael824/esilv-marketpulse-if1-t07/issues/13) | Continuous integration | Ayse | Maël |
+| [#14](https://github.com/Mael824/esilv-marketpulse-if1-t07/issues/14) | Alignment of three series | Ayse | Maël |
+| [#15](https://github.com/Mael824/esilv-marketpulse-if1-t07/issues/15) | Market snapshot and terminal application | Ayse | Maël |
+| [#16](https://github.com/Mael824/esilv-marketpulse-if1-t07/issues/16) | Release tags | Ayse | Maël |
+| [#17](https://github.com/Mael824/esilv-marketpulse-if1-t07/issues/17) | Project evidence | Ayse | Maël |
 
 Milestones: foundations on 28 December, data, analytics and dashboard on 29 December, documentation and delivery on 30 December.
 
