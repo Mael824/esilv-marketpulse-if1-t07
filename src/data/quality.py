@@ -1,3 +1,6 @@
+MINIMUM_OBSERVATIONS = 200
+
+
 def validate_prices(ticker, prices):
     """Stop the analysis when a series cannot be used."""
     if not prices:
@@ -9,3 +12,21 @@ def validate_prices(ticker, prices):
 
     if any(row["close"] <= 0 for row in prices):
         raise ValueError(f"{ticker}: a closing price is zero or negative")
+
+
+def build_quality_messages(series, missing_dates):
+    """Describe the problems that do not stop the analysis."""
+    messages = []
+
+    for ticker, prices in series.items():
+        if len(prices) < MINIMUM_OBSERVATIONS:
+            messages.append(f"{ticker}: only {len(prices)} observations, one year is expected.")
+
+        missing = missing_dates[ticker]
+        if missing:
+            examples = ", ".join(missing[:3])
+            messages.append(
+                f"{ticker}: {len(missing)} missing date(s) ignored in the history ({examples})."
+            )
+
+    return messages
