@@ -17,7 +17,6 @@ from src.config import BENCHMARK, SERIES
 from src.data import sample_provider, yahoo_provider
 from src.data.quality import build_quality_messages, validate_prices
 
-
 # Both sources return the same rows, so the calculations do not change.
 SOURCES = {
     "yahoo": {
