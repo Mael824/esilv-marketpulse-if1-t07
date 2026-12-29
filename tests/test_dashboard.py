@@ -12,7 +12,6 @@ def empty_cache():
 
 def test_chart_contains_three_curves():
     snapshot = build_market_snapshot(load_series("sample"), "sample")
-
     figure = build_chart(snapshot["results"])
 
     assert [trace.name for trace in figure.data] == ["JPM", "GS", "SP500"]
@@ -24,7 +23,6 @@ def test_unavailable_data_displays_a_message(monkeypatch):
         raise ValueError(f"No data for {ticker}")
 
     monkeypatch.setitem(SOURCES["yahoo"], "fetch", fail)
-
     content = dashboard.build_content("yahoo")
 
     assert "No data for JPM" in str(content)
@@ -42,3 +40,10 @@ def test_period_control_changes_the_window():
     content = dashboard.build_content("sample", 30, "cumulative")
 
     assert "2026-11-02 to 2026-11-30" in str(content)
+
+
+def test_risk_table_is_displayed():
+    content = str(dashboard.build_content("sample"))
+
+    assert "Volatility (annualised)" in content
+    assert "Maximum drawdown" in content

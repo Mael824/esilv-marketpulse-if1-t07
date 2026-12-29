@@ -22,7 +22,6 @@ def build_header(snapshot):
         f"Interval: {snapshot['interval']}",
         f"Observations: {snapshot['observations']} common dates",
     ]
-
     return html.Ul([html.Li(detail) for detail in details], className="details")
 
 
@@ -49,6 +48,33 @@ def build_card(result):
         className="card",
         style={"borderTopColor": COLORS[result["ticker"]]},
     )
+
+
+def build_risk_table(results):
+    """Show the risk indicators of the three series."""
+    columns = [
+        "Series",
+        "Volatility (annualised)",
+        "Maximum drawdown",
+        f"Correlation with the {BENCHMARK['name']}",
+    ]
+    rows = [
+        html.Tr(
+            [
+                html.Td(result["ticker"]),
+                html.Td(f"{result['volatility']:.2f}%"),
+                html.Td(f"{result['max_drawdown']:.2f}%"),
+                html.Td(f"{result['correlation']:.2f}"),
+            ]
+        )
+        for result in results
+    ]
+
+    table = html.Table(
+        [html.Thead(html.Tr([html.Th(column) for column in columns])), html.Tbody(rows)]
+    )
+
+    return html.Div(table, className="table")
 
 
 def build_chart(results, metric="base_100"):
@@ -78,7 +104,6 @@ def build_chart(results, metric="base_100"):
         template="plotly_white",
         legend={"orientation": "h", "y": 1.08},
     )
-
     return figure
 
 

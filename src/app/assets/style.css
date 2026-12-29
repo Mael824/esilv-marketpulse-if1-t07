@@ -74,3 +74,25 @@ h1 {
     border: 1px solid #c62828;
     background: #ffffff;
 }
+
+.table {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #ffffff;
+}
+
+th,
+td {
+    padding: 10px 12px;
+    border-bottom: 1px solid #dddddd;
+    text-align: right;
+}
+
+th:first-child,
+td:first-child {
+    text-align: left;
+}
