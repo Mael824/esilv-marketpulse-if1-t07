@@ -7,6 +7,7 @@ from src.analytics.performance import (
     calculate_period_return,
     calculate_relative_performance,
 )
+from src.analytics.period import filter_period
 from src.config import BENCHMARK, SERIES
 from src.data import sample_provider, yahoo_provider
 from src.data.quality import build_quality_messages, validate_prices
@@ -58,10 +59,12 @@ def build_result(item, prices, benchmark_prices):
     }
 
 
-def build_market_snapshot(series, source):
+def build_market_snapshot(series, source, days=365):
     """Prepare all the results shown in the terminal and the dashboard."""
-    # From here, the three series have exactly the same dates.
-    aligned = align_series(series)
+    # Common dates first, then the selected period.
+    aligned = {
+        ticker: filter_period(prices, days) for ticker, prices in align_series(series).items()
+    }
     benchmark_prices = aligned[BENCHMARK["ticker"]]
 
     return {
