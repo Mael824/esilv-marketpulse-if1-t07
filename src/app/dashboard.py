@@ -9,6 +9,7 @@ from src.app.components import (
     build_error,
     build_header,
     build_messages,
+    build_risk_table,
 )
 from src.app.main import parse_source
 from src.app.snapshot import build_market_snapshot, load_series
@@ -84,6 +85,8 @@ def build_content(source, days=365, metric="base_100"):
             build_messages(snapshot["messages"]),
             html.Div([build_card(result) for result in snapshot["results"]], className="cards"),
             dcc.Graph(figure=build_chart(snapshot["results"], metric)),
+            html.H2("Risk indicators"),
+            build_risk_table(snapshot["results"]),
         ]
     )
 

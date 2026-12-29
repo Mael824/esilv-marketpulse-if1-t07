@@ -8,6 +8,11 @@ from src.analytics.performance import (
     calculate_relative_performance,
 )
 from src.analytics.period import filter_period
+from src.analytics.risk import (
+    calculate_correlation,
+    calculate_max_drawdown,
+    calculate_volatility,
+)
 from src.config import BENCHMARK, SERIES
 from src.data import sample_provider, yahoo_provider
 from src.data.quality import build_quality_messages, validate_prices
@@ -43,6 +48,7 @@ def build_result(item, prices, benchmark_prices):
     """Calculate all the indicators of one series."""
     period_return = calculate_period_return(prices)
     base_100 = calculate_base_100(prices)
+    daily_returns = calculate_daily_returns(prices)
 
     return {
         **item,
@@ -55,7 +61,13 @@ def build_result(item, prices, benchmark_prices):
         "base_100": base_100,
         "cumulative": calculate_cumulative_performance(base_100),
         "gap": calculate_gap_series(base_100, calculate_base_100(benchmark_prices)),
-        "daily_returns": calculate_daily_returns(prices),
+        "daily_returns": daily_returns,
+        "volatility": calculate_volatility(daily_returns),
+        "max_drawdown": calculate_max_drawdown(prices),
+        "correlation": calculate_correlation(
+            daily_returns,
+            calculate_daily_returns(benchmark_prices),
+        ),
     }
 
 
