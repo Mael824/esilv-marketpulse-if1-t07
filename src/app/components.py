@@ -5,6 +5,14 @@ from src.config import BENCHMARK
 
 COLORS = {"JPM": "#257de0", "GS": "#f47230", "SP500": "#555555"}
 
+# Each key is the name of a list of values in the snapshot results.
+METRICS = {
+    "base_100": {"label": "Base 100 comparison", "unit": "Base 100 (first date = 100)"},
+    "cumulative": {"label": "Cumulative performance", "unit": "%"},
+    "gap": {"label": f"Gap with the {BENCHMARK['name']}", "unit": "Percentage points"},
+    "daily_returns": {"label": "Daily returns", "unit": "%"},
+}
+
 
 def build_header(snapshot):
     """Show the source, period, interval and number of dates."""
@@ -43,15 +51,19 @@ def build_card(result):
     )
 
 
-def build_chart(results):
+def build_chart(results, metric="base_100"):
     """Draw one curve per series."""
     figure = go.Figure()
 
     for result in results:
+        # The gap of the benchmark with itself is always zero.
+        if metric == "gap" and result["ticker"] == BENCHMARK["ticker"]:
+            continue
+
         figure.add_trace(
             go.Scatter(
-                x=[row["date"] for row in result["base_100"]],
-                y=[row["value"] for row in result["base_100"]],
+                x=[row["date"] for row in result[metric]],
+                y=[row["value"] for row in result[metric]],
                 mode="lines",
                 name=result["ticker"],
                 line={"color": COLORS[result["ticker"]], "width": 2},
@@ -59,8 +71,9 @@ def build_chart(results):
         )
 
     figure.update_layout(
-        title="Base 100 comparison",
-        yaxis_title="Base 100 (first common date = 100)",
+        title=METRICS[metric]["label"],
+        yaxis_title=METRICS[metric]["unit"],
+        yaxis_tickformat=".1f",
         hovermode="x unified",
         template="plotly_white",
         legend={"orientation": "h", "y": 1.08},
@@ -75,7 +88,7 @@ def build_error(error):
         [
             html.H2("Data unavailable"),
             html.P(str(error)),
-            html.P("Check your connection, or start the dashboard with: --source sample"),
+            html.P("Check your connection, or select the offline sample."),
         ],
         className="error",
     )
