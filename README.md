@@ -141,6 +141,8 @@ Daily prices from Yahoo Finance, from 2025-12-30 to 2026-12-29.
 | GS | -8.01% | -15.21 pts | 34.01% | -32.84% |
 | S&P 500 | +7.21% | - | 15.88% | -11.84% |
 
+Neither bank beat the S&P 500 over this period. JPMorgan Chase finished 10.99 points behind the index and Goldman Sachs 15.21 points behind, so Goldman Sachs had the larger gap. Both banks were also more volatile than the index and had a deeper maximum drawdown. Goldman Sachs was ahead of the index in July before losing its lead, so the result depends on the dates chosen. One year is not enough to conclude about the long term.
+
 ## Known limits
 
 - Dividends are not included, so the return of a shareholder is underestimated.
