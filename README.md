@@ -133,7 +133,7 @@ GitHub Actions runs the same checks on every Pull Request, without calling Yahoo
 
 ## Results
 
-Daily prices from Yahoo Finance, from TO FILL to TO FILL.
+Daily prices from Yahoo Finance, from 2025-12-30 to 2026-12-29.
 
 | Series | Return | Gap with the S&P 500 | Volatility | Maximum drawdown |
 |---|---|---|---|---|
