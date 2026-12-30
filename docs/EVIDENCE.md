@@ -4,7 +4,7 @@
 - Scope: [PROJECT_SCOPE.md](PROJECT_SCOPE.md)
 - CI runs: https://github.com/Mael824/esilv-marketpulse-if1-t07/actions
 - Versions: https://github.com/Mael824/esilv-marketpulse-if1-t07/tags
-- Delivered version: `v1.0.0` (to be created at delivery)
+- Delivered version: `v1.0.0`
 
 ## Contributions
 
