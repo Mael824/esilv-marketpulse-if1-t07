@@ -137,9 +137,9 @@ Daily prices from Yahoo Finance, from 2025-12-30 to 2026-12-29.
 
 | Series | Return | Gap with the S&P 500 | Volatility | Maximum drawdown |
 |---|---|---|---|---|
-| JPM | -3,78% | -10,99 pts | 22,69% | -20,47% |
-| GS | -8,01% | -15,21 pts | 34,01% | -32,84% |
-| S&P 500 | +7,21% | - | 15,88% | -11,84% |
+| JPM | -3.78% | -10.99 pts | 22.69% | -20.47% |
+| GS | -8.01% | -15.21 pts | 34.01% | -32.84% |
+| S&P 500 | +7.21% | - | 15.88% | -11.84% |
 
 ## Known limits
 
